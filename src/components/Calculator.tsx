@@ -35,6 +35,11 @@ export default function Calculator() {
     setWaitingForOperand(false);
   };
 
+  const inputPercent = () => {
+    setDisplay(String(parseFloat(display) / 100));
+    setWaitingForOperand(false);
+  };
+
   const performOperation = (nextOperation: Operation) => {
     const inputValue = parseFloat(display);
 
@@ -161,7 +166,7 @@ export default function Calculator() {
             ±
           </button>
           <button
-            onClick={() => performOperation("%")}
+            onClick={() => inputPercent()}
             className="bg-gray-400 hover:bg-gray-300 text-black text-xl font-medium rounded-full h-16 transition-all active:scale-95"
           >
             %
